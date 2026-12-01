@@ -120,7 +120,7 @@ function renderRankingList(visiblePlaygrounds, playgroundLayer, map) {
 
       marker.setStyle({
         radius: 9,
-        color: '#1F2D5A',
+        color: '#24543f',
         weight: 3,
         fillColor: '#ffffff',
         fillOpacity: 1
@@ -268,18 +268,50 @@ Promise.all([
     }).addTo(map);
 
     const overlayLayers = {
-      'Playground locations': playgroundLayer,
-      'Tree canopy (2019)': canopyGridLayer
+      '<span class="layer-label"><strong>Playground locations</strong><small>Show or hide the playground markers.</small></span>': playgroundLayer,
+      '<span class="layer-label"><strong>Tree canopy (2019)</strong><small>Show or hide the 1 km tree-canopy grid.</small></span>': canopyGridLayer
     };
-    L.control.layers({ 'OpenStreetMap': streets }, overlayLayers, {
+    const layerControl = L.control.layers({}, overlayLayers, {
       collapsed: false
     }).addTo(map);
+    const layerControlElement = layerControl.getContainer();
+    const layerHeading = L.DomUtil.create('div', 'layer-control-heading');
+    layerHeading.setAttribute('role', 'heading');
+    layerHeading.setAttribute('aria-level', '2');
+    layerHeading.textContent = 'Map layers';
+    layerControlElement.insertBefore(layerHeading, layerControlElement.firstChild);
 
-    const legend = L.control({ position: 'bottomright' });
+    const compactViewport = window.matchMedia('(max-width: 760px)');
+    let mapGuide;
+    const legend = L.control({
+      position: compactViewport.matches ? 'topright' : 'bottomright'
+    });
     legend.onAdd = function () {
       const div = L.DomUtil.create('div', 'legend');
-      const title = L.DomUtil.create('div', 'legend-title', div);
-      title.textContent = 'Tree canopy coverage per 1 km square (%)';
+      const guide = L.DomUtil.create('details', 'map-guide', div);
+      mapGuide = guide;
+      guide.open = !compactViewport.matches;
+      const title = L.DomUtil.create('summary', 'legend-title', guide);
+      title.textContent = 'Map guide';
+
+      const playgroundSection = L.DomUtil.create('section', 'legend-section', guide);
+      const playgroundTitle = L.DomUtil.create('h3', '', playgroundSection);
+      playgroundTitle.textContent = 'Playgrounds';
+      const markerDescription = L.DomUtil.create('div', 'legend-marker-description', playgroundSection);
+      const marker = L.DomUtil.create('span', 'legend-marker', markerDescription);
+      marker.setAttribute('aria-hidden', 'true');
+      const markerNote = L.DomUtil.create('p', 'legend-note', markerDescription);
+      markerNote.textContent =
+        'Each green circle represents a playground identified within mapped Montréal municipal public-space areas.';
+
+      const canopySection = L.DomUtil.create('section', 'legend-section', guide);
+      const canopyTitle = L.DomUtil.create('h3', '', canopySection);
+      canopyTitle.textContent = 'Tree canopy — 1 km grid';
+      const canopyNote = L.DomUtil.create('p', 'legend-note', canopySection);
+      canopyNote.textContent =
+        'Each square shows the percentage of land covered by tree canopy in 2019.';
+      const canopyEmphasis = L.DomUtil.create('strong', 'legend-emphasis', canopySection);
+      canopyEmphasis.textContent = 'Darker green = more tree canopy.';
 
       [
         { label: '0%', value: 0 },
@@ -288,16 +320,44 @@ Promise.all([
         { label: '20–<40%', value: 30 },
         { label: '40%+', value: 40 }
       ].forEach(function (range) {
-        const row = L.DomUtil.create('div', 'legend-row', div);
+        const row = L.DomUtil.create('div', 'legend-row', canopySection);
         const swatch = L.DomUtil.create('span', 'legend-swatch', row);
+        swatch.setAttribute('aria-hidden', 'true');
         swatch.style.backgroundColor = colourForCanopy(range.value);
         const label = L.DomUtil.create('span', '', row);
         label.textContent = range.label;
       });
 
+      const comparison = L.DomUtil.create('div', 'legend-comparison', guide);
+      const gridScale = L.DomUtil.create('p', '', comparison);
+      const gridLabel = L.DomUtil.create('strong', '', gridScale);
+      gridLabel.textContent = 'Map grid:';
+      gridScale.appendChild(document.createTextNode(' canopy coverage in each 1 km square.'));
+      const rankingScale = L.DomUtil.create('p', '', comparison);
+      const rankingLabel = L.DomUtil.create('strong', '', rankingScale);
+      rankingLabel.textContent = 'Playground ranking:';
+      rankingScale.appendChild(
+        document.createTextNode(' canopy measured within 250 m of each playground.')
+      );
+
+      const accessNote = L.DomUtil.create('p', 'legend-access', guide);
+      accessNote.textContent =
+        'Playgrounds shown were identified within mapped Montréal municipal public-space areas. This does not guarantee legal access or opening hours.';
+
+      L.DomEvent.disableClickPropagation(div);
+      L.DomEvent.disableScrollPropagation(div);
       return div;
     };
     legend.addTo(map);
+    const updateGuideViewport = function (event) {
+      mapGuide.open = !event.matches;
+      legend.setPosition(event.matches ? 'topright' : 'bottomright');
+    };
+    if (compactViewport.addEventListener) {
+      compactViewport.addEventListener('change', updateGuideViewport);
+    } else {
+      compactViewport.addListener(updateGuideViewport);
+    }
 
     function updateMap() {
       const selectedBorough = boroughFilter.value;
@@ -318,7 +378,7 @@ Promise.all([
       playgroundLayer.addData(visiblePlaygrounds);
       status.textContent = selectedBorough
         ? visiblePlaygrounds.length + ' playgrounds shown in ' + selectedBorough
-        : visiblePlaygrounds.length + ' playgrounds shown across Montreal';
+        : visiblePlaygrounds.length + ' playgrounds shown across Montréal';
       renderRankingList(visiblePlaygrounds, playgroundLayer, map);
 
       if (visiblePlaygrounds.length > 0) {
@@ -357,6 +417,7 @@ Promise.all([
       idField: 'ID',
       nameField: 'public_space_name',
       title: 'My playgrounds',
+      position: 'bottomleft',
       onSelect: showPlayground
     });
   })

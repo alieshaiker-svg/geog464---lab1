@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Data and sources | Montréal Playgrounds</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Data, methods, sources, and map credits for Montréal Playgrounds." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Montréal <span>Playgrounds</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="map.html">Map</a>
+      <a href="about.html">About</a>
+      <a href="data.html" aria-current="page">Data and sources</a>
+    </nav>
+  </header>
+  <main class="content-main">
+    <section class="page-intro">
+      <p class="eyebrow">Open data, made approachable</p>
+      <h1>Data and sources</h1>
+      <p>The map brings together Montréal playground locations and city-wide tree-canopy information to support simple comparisons.</p>
+    </section>
+    <div class="content-grid">
+      <section class="info-card source-list">
+        <div>
+          <h2>Playground locations</h2>
+          <p><a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-installations-recreatives-sportives-et-culturelles/resource/1c239e86-8b36-476c-bd51-91a3cd20f687">Installations récréatives, sportives et culturelles extérieures</a> — Ville de Montréal, via Données Québec.</p>
+          <p class="source-meta">Accessed September 29, 2026. Licence: CC BY 4.0. The map shows 918 playgrounds retained within mapped Montréal municipal public-space areas.</p>
+        </div>
+        <div>
+          <h2>Tree canopy</h2>
+          <p><a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-canopee">Canopée</a> — Ville de Montréal, 2019 source data, via Données Québec.</p>
+          <p class="source-meta">Accessed October 23, 2026. Licence: CC BY 4.0. The map displays canopy coverage in a 1 km grid and ranks playgrounds using canopy coverage within 250 m.</p>
+        </div>
+      </section>
+      <section class="info-card">
+        <h2>How to read the map</h2>
+        <ul>
+          <li>Choose a borough to filter the playground markers and ranking.</li>
+          <li>Green grid cells represent tree-canopy coverage in 1 km squares; darker green means more canopy.</li>
+          <li>The ranking compares the separate 250 m canopy percentage associated with each playground.</li>
+          <li>Select a ranked playground to zoom to its marker and open its details.</li>
+        </ul>
+      </section>
+      <section class="info-card">
+        <h2>Map and libraries</h2>
+        <p>Interactive mapping is provided by Leaflet 1.9.4. The basemap is © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+      </section>
+      <section class="info-card">
+        <h2>Use this as a guide</h2>
+        <p>Canopy coverage describes nearby tree cover in the source analysis. It is not a real-time shade forecast or an assessment of playground equipment, accessibility, or amenities.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

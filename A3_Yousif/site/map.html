@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Explore the map | Montréal Playgrounds</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore Montréal playgrounds by borough and compare nearby tree canopy." />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="map-page">
+  <header class="site-header map-header">
+    <a class="wordmark" href="index.html">Montréal <span>Playgrounds</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="map.html" aria-current="page">Map</a>
+      <a href="about.html">About</a>
+      <a href="data.html">Data and sources</a>
+    </nav>
+  </header>
+  <main class="map-main">
+    <section class="map-toolbar" aria-label="Map controls">
+      <div class="map-heading">
+        <p class="eyebrow">Find your next green outing</p>
+        <h1>Explore the map</h1>
+      </div>
+      <div class="header-controls">
+        <div class="borough-control">
+          <label for="borough-filter">Borough</label>
+          <select id="borough-filter" disabled>
+            <option value="">All boroughs</option>
+          </select>
+        </div>
+        <p id="status" role="status">Loading playgrounds...</p>
+      </div>
+    </section>
+    <div id="content">
+      <div id="map" aria-label="Interactive map of Montréal playgrounds and tree canopy"></div>
+      <aside id="ranking-panel" aria-live="polite">
+        <h2>Greenest playground surroundings</h2>
+        <p id="ranking-summary">Loading rankings...</p>
+        <ol id="ranking-list"></ol>
+      </aside>
+    </div>
+    <p class="map-source">Playground and tree-canopy data: Ville de Montréal. <a href="data.html">See data and sources</a>.</p>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="remember.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

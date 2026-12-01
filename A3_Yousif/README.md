@@ -4,9 +4,7 @@ Live map:
 https://alieshaiker-svg.github.io/geog464---lab1/A3_Yousif/site/ 
 
 
-This week, I improved my Montréal Playgrounds project by refining which playgrounds are actually shown on the map. Instead of keeping all 1,008 playground features from the original dataset, I filtered the data to 918 playgrounds that are located within mapped Montréal municipal public-space areas. I also updated the map so these playgrounds display their public-space names, which makes the ranking, popups and favourites much easier for a parent to understand than only showing an ID. This improves the project because the information is clearer and more useful for someone who is actually trying to compare playgrounds. I checked the changes by testing the borough filter, playground counts, Top 10 canopy ranking, popups and favourites, including saving and reopening a favourite after reloading the page. I also checked the site on mobile.
-
-https://alieshaiker-svg.github.io/geog464---lab1/A3_Yousif/site/
+This week, I improved my Montréal Playgrounds project by refining both the playground data and the map display. I reduced the original 1,008 playground features to 918 playgrounds located within mapped Montréal municipal public-space areas, and I updated the site so their public-space names appear in the ranking, popups and favourites. I also cleaned up the tree-canopy layer so the grid better matches the Montréal study area instead of extending unnecessarily into neighbouring municipalities and water. These changes make the application clearer and more useful for parents comparing playgrounds. I checked the updates by testing the borough filter, playground counts, Top 10 canopy ranking, popups, favourites, canopy layer and mobile layout, and by confirming the main features still worked after reloading the site.
 
 
 ## What my map remembers

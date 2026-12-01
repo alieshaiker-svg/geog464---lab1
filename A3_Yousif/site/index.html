@@ -2,39 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Montreal Playgrounds</title>
+  <title>Montréal Playgrounds | Find a greener place to play</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Leaflet: the map library. Loaded from the internet, nothing to install. -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <meta name="description" content="Explore Montréal playgrounds and compare the tree canopy around them." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <div class="header-intro">
-      <h1>Montréal Playgrounds</h1>
-      <p>Explore playgrounds by borough and compare nearby tree-canopy coverage.</p>
-    </div>
-    <div class="header-controls">
-      <div class="borough-control">
-        <label for="borough-filter">Borough</label>
-        <select id="borough-filter" disabled>
-          <option value="">All boroughs</option>
-        </select>
-      </div>
-      <p id="status" role="status">Loading playgrounds...</p>
-    </div>
-    <p class="source">Source: Ville de Montréal — Installations récréatives, sportives et culturelles extérieures, CC BY 4.0.</p>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Montréal <span>Playgrounds</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="map.html">Map</a>
+      <a href="about.html">About</a>
+      <a href="data.html">Data and sources</a>
+    </nav>
   </header>
-  <div id="content">
-    <div id="map"></div>
-    <aside id="ranking-panel" aria-live="polite">
-      <h2>Greenest playground surroundings</h2>
-      <p id="ranking-summary">Loading rankings...</p>
-      <ol id="ranking-list"></ol>
-    </aside>
-  </div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="remember.js"></script>
-  <script src="app.js"></script>
+  <main class="home-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A little more green in every outing</p>
+        <h1>Montréal Playgrounds</h1>
+        <p class="hero-description">Find a place to play, explore playgrounds across Montréal, and compare the tree canopy in their surroundings.</p>
+        <a class="primary-button" href="map.html">Explore the map <span aria-hidden="true">&nbsp;→</span></a>
+        <p class="hero-note">Made for parents, caregivers, and curious little explorers.</p>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 620 430" role="img" aria-labelledby="park-title park-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="park-title">A green Montréal neighbourhood park</title>
+          <desc id="park-desc">A quiet illustrated park with leafy trees, a playground slide, and Montréal buildings in the distance.</desc>
+          <rect width="620" height="430" fill="#eaf1e4"/>
+          <circle cx="493" cy="82" r="36" fill="#f3cf83"/>
+          <path d="M0 250c91-54 165-26 244-14 102 16 179-41 376-7v201H0Z" fill="#c6ddc1"/>
+          <path d="M0 309c90-48 176-27 259-5 102 27 215-39 361-16v142H0Z" fill="#8fb691"/>
+          <path d="M0 359c111-29 224 15 327-6 114-24 193-28 293 3v68H0Z" fill="#6e9a78"/>
+          <g fill="#c7d7cc">
+            <path d="M45 219v-70h48v70zm55 0v-98h61v98zm70 0v-62h52v62zm247 4v-87h55v87zm65 0v-113h68v113z"/>
+            <path d="M55 162h12v17H55zm20 0h12v17H75zm39-23h13v17h-13zm22 0h13v17h-13zm-22 30h13v17h-13zm22 0h13v17h-13zm97 34h10v13h-10zm231-48h13v17h-13zm22 0h13v17h-13zm22 31h13v17h-13z" fill="#f4f3e8"/>
+          </g>
+          <g>
+            <path d="M125 276v-61h8v61m-47-58v58m-4-55h55" fill="none" stroke="#755f46" stroke-linecap="round" stroke-width="5"/>
+            <path d="M101 220v20m29-20v20" stroke="#755f46" stroke-width="3"/>
+            <path d="M97 240h9v16h-9zm29 0h9v16h-9z" fill="#d58a55"/>
+            <path d="M310 302v-78h8v78" fill="none" stroke="#765c42" stroke-width="7"/>
+            <path d="M314 230h91v8h-91" fill="none" stroke="#765c42" stroke-linecap="round" stroke-width="6"/>
+            <path d="M383 238v31m16-31v31" stroke="#765c42" stroke-width="4"/>
+            <path d="M378 268h27l-13 22z" fill="#d58a55"/>
+            <path d="M332 248l45 36h-45z" fill="#d98257"/>
+            <path d="M332 248v54" stroke="#f7e6bf" stroke-linecap="round" stroke-width="6"/>
+          </g>
+          <g>
+            <path d="M228 285v-65h10v65" fill="#765c42"/>
+            <circle cx="233" cy="198" r="35" fill="#628b65"/>
+            <circle cx="205" cy="212" r="25" fill="#77a176"/>
+            <circle cx="258" cy="215" r="27" fill="#56835d"/>
+            <path d="M475 292v-77h11v77" fill="#765c42"/>
+            <circle cx="480" cy="190" r="40" fill="#5c875f"/>
+            <circle cx="449" cy="207" r="28" fill="#76a176"/>
+            <circle cx="513" cy="211" r="29" fill="#4e7e57"/>
+          </g>
+          <path d="M44 344c99-14 178 23 269 5 78-15 166-17 263 5" fill="none" stroke="#d7e5cd" stroke-linecap="round" stroke-width="4" opacity=".8"/>
+        </svg>
+      </div>
+    </section>
+    <div class="home-details" aria-label="Project highlights">
+      <span><strong>918</strong> Montréal playgrounds</span>
+      <span><strong>By borough</strong> or across the city</span>
+      <span><strong>Tree canopy</strong> to compare greener surroundings</span>
+    </div>
+  </main>
 </body>
 </html>
