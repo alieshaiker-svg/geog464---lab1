@@ -70,7 +70,6 @@ The notebook also creates 1 km × 1 km canopy grid cells over a snapped rectangu
 - **Licence:** CC BY 4.0
 - **Local file:** `data/espace_vert.json` (internal layer name: `espvert.esv_espace_vert_vue_datefin_null`)
 - **Use:** Match playground records to mapped public-space polygons and assign the `access_class` used by the website filter.
-- **Date accessed:** TODO — add the access date if known.
 
 The map uses Leaflet 1.9.4, loaded from the unpkg CDN, and OpenStreetMap tiles with attribution to © OpenStreetMap contributors.
 
